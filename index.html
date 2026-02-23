@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDChavit Construction — Business Management System</title>
+    <link rel="icon" href="KD Chavit.webp" type="image/webp">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ======== SIDEBAR ======== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="KD Chavit.webp" alt="KDChavit Logo" class="sidebar-logo" id="sidebarLogo" onerror="this.src='assets/logo.png'">
+            <div class="sidebar-brand">
+                <h1>KD CHAVIT</h1>
+                <span>Construction BMS</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar"><i class="fas fa-chevron-left" id="sidebarArrow"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item active" data-tab="dashboard">
+                    <a href="#"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+                </li>
+                <li class="nav-item" data-tab="preconstruction">
+                    <a href="#"><i class="fas fa-calculator"></i><span>Preconstruction & Estimating</span></a>
+                </li>
+                <li class="nav-item" data-tab="projects">
+                    <a href="#"><i class="fas fa-project-diagram"></i><span>Project Controls</span></a>
+                </li>
+                <li class="nav-item" data-tab="field">
+                    <a href="#"><i class="fas fa-hard-hat"></i><span>Field Management</span></a>
+                </li>
+                <li class="nav-item" data-tab="financial">
+                    <a href="#"><i class="fas fa-coins"></i><span>Financial Management</span></a>
+                </li>
+                <li class="nav-item" data-tab="documents">
+                    <a href="#"><i class="fas fa-folder-open"></i><span>Document Control & BIM</span></a>
+                </li>
+                <li class="nav-item" data-tab="resources">
+                    <a href="#"><i class="fas fa-truck-loading"></i><span>Resource & Equipment</span></a>
+                </li>
+                <li class="nav-item" data-tab="admin">
+                    <a href="#"><i class="fas fa-cogs"></i><span>Administration</span></a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar"><i class="fas fa-user-circle"></i></div>
+                <div class="user-info">
+                    <span class="user-name">Admin User</span>
+                    <span class="user-role">System Administrator</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ======== MAIN CONTENT ======== -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Mobile Menu"><i class="fas fa-bars"></i></button>
+                <div class="breadcrumb">
+                    <span id="breadcrumbSection">Dashboard</span>
+                    <span class="sep">/</span>
+                    <span id="breadcrumbPage">Overview</span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search projects, docs, resources…" id="globalSearch">
+                </div>
+                <button class="topbar-btn" id="notificationsBtn" title="Notifications" onclick="App.openNotifications()"><i class="fas fa-bell"></i><span class="badge" id="notificationBadge">5</span></button>
+                <button class="topbar-btn" id="messagesBtn" title="Messages" onclick="App.openMessages()"><i class="fas fa-envelope"></i><span class="badge" id="messageBadge">3</span></button>
+                <div class="date-display"><i class="fas fa-calendar-alt"></i> <span id="currentDate"></span></div>
+            </div>
+        </header>
+
+        <!-- ============================================== -->
+        <!--  TAB 1: DASHBOARD                              -->
+        <!-- ============================================== -->
+        <section class="tab-content active" id="tab-dashboard">
+            <div class="page-header">
+                <h2>Project & Portfolio Intelligence Dashboard</h2>
+                <p>Executive war-room view — real-time KPIs across all active projects</p>
+            </div>
+            <!-- KPI Cards -->
+            <div class="kpi-row">
+                <div class="kpi-card kpi-blue">
+                    <div class="kpi-icon"><i class="fas fa-building"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-value" id="kpiActiveProjects">12</span>
+                        <span class="kpi-label">Active Projects</span>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-green">
+                    <div class="kpi-icon"><i class="fas fa-peso-sign"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-value" id="kpiTotalRevenue">₱248.5M</span>
+                        <span class="kpi-label">Total Revenue</span>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-orange">
+                    <div class="kpi-icon"><i class="fas fa-users"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-value" id="kpiWorkforce">347</span>
+                        <span class="kpi-label">Active Workforce</span>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-red">
+                    <div class="kpi-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-value" id="kpiSafetyIncidents">2</span>
+                        <span class="kpi-label">Safety Incidents (MTD)</span>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-purple">
+                    <div class="kpi-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-value" id="kpiAvgCPI">1.03</span>
+                        <span class="kpi-label">Avg CPI</span>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-teal">
+                    <div class="kpi-icon"><i class="fas fa-clock"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-value" id="kpiAvgSPI">0.97</span>
+                        <span class="kpi-label">Avg SPI</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Charts Row -->
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header"><h3>Project Status Overview</h3></div>
+                    <div class="card-body"><canvas id="chartProjectStatus"></canvas></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Monthly Revenue vs Expenses (₱)</h3></div>
+                    <div class="card-body"><canvas id="chartRevenue"></canvas></div>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header"><h3>Safety Heat Map</h3></div>
+                    <div class="card-body">
+                        <div class="safety-heatmap" id="safetyHeatmap"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Compliance Clock</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="complianceTable">
+                            <thead><tr><th>Item</th><th>Type</th><th>Expiry</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Predictive Analytics -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-brain"></i> Predictive Analytics — At-Risk Projects</h3></div>
+                <div class="card-body">
+                    <table class="data-table" id="riskProjectsTable">
+                        <thead><tr><th>Project</th><th>Location</th><th>Budget (₱)</th><th>CPI</th><th>SPI</th><th>Risk Level</th><th>Recommendation</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!--  TAB 2: PRECONSTRUCTION & ESTIMATING           -->
+        <!-- ============================================== -->
+        <section class="tab-content" id="tab-preconstruction">
+            <div class="page-header">
+                <h2>Preconstruction & Estimating</h2>
+                <p>Bid management — from sales opportunity to planned project</p>
+            </div>
+            <!-- Sub-tabs -->
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-subtab="bids">Bid Wizard</button>
+                <button class="sub-tab" data-subtab="takeoff">Quantity Takeoff</button>
+                <button class="sub-tab" data-subtab="quotes">Quote Management</button>
+                <button class="sub-tab" data-subtab="tenders">Tender Marketplace</button>
+            </div>
+            <!-- Bid Wizard -->
+            <div class="sub-content active" id="sub-bids">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('bidModal')"><i class="fas fa-plus"></i> New Bid</button>
+                    <button class="btn btn-outline" onclick="App.exportData('Excel')"><i class="fas fa-file-export"></i> Export</button>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Active Bids & Historical Benchmarking</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="bidsTable">
+                            <thead><tr><th>Bid #</th><th>Project Name</th><th>Client</th><th>Estimated Cost (₱)</th><th>Bid Price (₱)</th><th>Margin</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Quantity Takeoff -->
+            <div class="sub-content" id="sub-takeoff">
+                <div class="card">
+                    <div class="card-header"><h3>Quantity Takeoff (QTO)</h3></div>
+                    <div class="card-body">
+                        <div class="toolbar">
+                            <button class="btn btn-primary" onclick="App.openModal('qtoModal')"><i class="fas fa-plus"></i> New QTO Entry</button>
+                            <select class="form-select" id="qtoProjectFilter" title="Filter by Project"><option value="">All Projects</option></select>
+                        </div>
+                        <table class="data-table" id="qtoTable">
+                            <thead><tr><th>Item</th><th>Description</th><th>Unit</th><th>Quantity</th><th>Unit Cost (₱)</th><th>Total (₱)</th><th>Project</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Quote Management -->
+            <div class="sub-content" id="sub-quotes">
+                <div class="card">
+                    <div class="card-header"><h3>Supplier & Subcontractor Quotes</h3></div>
+                    <div class="card-body">
+                        <div class="toolbar">
+                            <button class="btn btn-primary" onclick="App.openModal('quoteModal')"><i class="fas fa-plus"></i> Request Quote</button>
+                        </div>
+                        <table class="data-table" id="quotesTable">
+                            <thead><tr><th>Quote #</th><th>Supplier</th><th>Category</th><th>Amount (₱)</th><th>Validity</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Tender Marketplace -->
+            <div class="sub-content" id="sub-tenders">
+                <div class="card">
+                    <div class="card-header"><h3>Tender Distribution & Proposals</h3></div>
+                    <div class="card-body">
+                        <div class="toolbar">
+                            <button class="btn btn-primary" onclick="App.openModal('tenderModal')"><i class="fas fa-plus"></i> Create Tender</button>
+                        </div>
+                        <table class="data-table" id="tendersTable">
+                            <thead><tr><th>Tender #</th><th>Project</th><th>Scope</th><th>Issue Date</th><th>Close Date</th><th>Proposals</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!--  TAB 3: PROJECT CONTROLS                       -->
+        <!-- ============================================== -->
+        <section class="tab-content" id="tab-projects">
+            <div class="page-header">
+                <h2>Project Controls</h2>
+                <p>Core execution — Time, Cost &amp; Scope management</p>
+            </div>
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-subtab="scheduling">Planning & Scheduling</button>
+                <button class="sub-tab" data-subtab="costcontrol">Cost Control & EVM</button>
+                <button class="sub-tab" data-subtab="changes">Change Management</button>
+            </div>
+            <!-- Planning & Scheduling -->
+            <div class="sub-content active" id="sub-scheduling">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('taskModal')"><i class="fas fa-plus"></i> Add Task</button>
+                    <select class="form-select" id="schedProjectFilter" title="Filter by Project"><option value="">All Projects</option></select>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Gantt Chart & WBS</h3></div>
+                    <div class="card-body">
+                        <div class="gantt-chart" id="ganttChart"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Task List (CPM Scheduling)</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="tasksTable">
+                            <thead><tr><th>WBS</th><th>Task Name</th><th>Start</th><th>End</th><th>Duration</th><th>Progress</th><th>Resources</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Cost Control & EVM -->
+            <div class="sub-content" id="sub-costcontrol">
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header"><h3>Budget vs Actuals (₱)</h3></div>
+                        <div class="card-body"><canvas id="chartBudgetActual"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Earned Value Management</h3></div>
+                        <div class="card-body"><canvas id="chartEVM"></canvas></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Cost Breakdown by Project</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="costTable">
+                            <thead><tr><th>Project</th><th>Budget (₱)</th><th>Actual (₱)</th><th>Variance (₱)</th><th>CPI</th><th>SPI</th><th>EAC (₱)</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Change Management -->
+            <div class="sub-content" id="sub-changes">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('changeOrderModal')"><i class="fas fa-plus"></i> New Change Order</button>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Change Order Log</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="changeOrdersTable">
+                            <thead><tr><th>CO #</th><th>Project</th><th>Description</th><th>Cost Impact (₱)</th><th>Schedule Impact</th><th>Requested By</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!--  TAB 4: FIELD MANAGEMENT                       -->
+        <!-- ============================================== -->
+        <section class="tab-content" id="tab-field">
+            <div class="page-header">
+                <h2>Field Management & Execution</h2>
+                <p>Mobile-centric daily operations — LEM, QHSE, RFIs & Submittals</p>
+            </div>
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-subtab="dailyreports">Daily Reports (LEM)</button>
+                <button class="sub-tab" data-subtab="qhse">Quality & Safety (QHSE)</button>
+                <button class="sub-tab" data-subtab="rfis">RFIs & Submittals</button>
+            </div>
+            <!-- Daily Reports / LEM -->
+            <div class="sub-content active" id="sub-dailyreports">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('dailyReportModal')"><i class="fas fa-plus"></i> New Daily Report</button>
+                    <input type="date" class="form-input" id="dailyReportDate" aria-label="Report Date">
+                    <select class="form-select" id="dailyReportProject" title="Filter by Project"><option value="">All Projects</option></select>
+                </div>
+                <div class="grid-3">
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-users fa-2x text-blue"></i>
+                            <h4 id="lemLaborHours">2,840</h4>
+                            <span>Labor Hours Today</span>
+                        </div>
+                    </div>
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-truck fa-2x text-orange"></i>
+                            <h4 id="lemEquipHours">420</h4>
+                            <span>Equipment Hours Today</span>
+                        </div>
+                    </div>
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-boxes fa-2x text-green"></i>
+                            <h4 id="lemMaterials">₱1.2M</h4>
+                            <span>Materials Received Today</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Electronic Timesheets</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="timesheetsTable">
+                            <thead><tr><th>Employee</th><th>Project</th><th>Date</th><th>Hours</th><th>Cost Code</th><th>OT Hours</th><th>Supervisor</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- QHSE -->
+            <div class="sub-content" id="sub-qhse">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('inspectionModal')"><i class="fas fa-clipboard-check"></i> New Inspection</button>
+                    <button class="btn btn-warning" onclick="App.openModal('incidentModal')"><i class="fas fa-exclamation-triangle"></i> Report Incident</button>
+                    <button class="btn btn-outline" onclick="App.openModal('safetyObsModal')"><i class="fas fa-eye"></i> Safety Observation</button>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header"><h3>Inspections & Checklists</h3></div>
+                        <div class="card-body">
+                            <table class="data-table" id="inspectionsTable">
+                                <thead><tr><th>Inspection #</th><th>Type</th><th>Project</th><th>Date</th><th>Inspector</th><th>Result</th><th>Actions</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Incident Tracker</h3></div>
+                        <div class="card-body">
+                            <table class="data-table" id="incidentsTable">
+                                <thead><tr><th>Incident #</th><th>Project</th><th>Date</th><th>Type</th><th>Severity</th><th>Status</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Safety Observations Log</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="safetyObsTable">
+                            <thead><tr><th>Obs #</th><th>Project</th><th>Hazard</th><th>Reported By</th><th>Date</th><th>Corrective Action</th><th>Assigned To</th><th>Due</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- RFIs & Submittals -->
+            <div class="sub-content" id="sub-rfis">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('rfiModal')"><i class="fas fa-question-circle"></i> New RFI</button>
+                    <button class="btn btn-outline" onclick="App.openModal('submittalModal')"><i class="fas fa-file-upload"></i> New Submittal</button>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header"><h3>RFI Log</h3></div>
+                        <div class="card-body">
+                            <table class="data-table" id="rfisTable">
+                                <thead><tr><th>RFI #</th><th>Project</th><th>Subject</th><th>From</th><th>To</th><th>Date Sent</th><th>Response Due</th><th>Status</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Submittal Exchange</h3></div>
+                        <div class="card-body">
+                            <table class="data-table" id="submittalsTable">
+                                <thead><tr><th>Sub #</th><th>Project</th><th>Description</th><th>Spec Section</th><th>Submitted</th><th>Reviewer</th><th>Version</th><th>Status</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!--  TAB 5: FINANCIAL MANAGEMENT                   -->
+        <!-- ============================================== -->
+        <section class="tab-content" id="tab-financial">
+            <div class="page-header">
+                <h2>Financial Management & Risk</h2>
+                <p>Contracts, payments, and risk — connecting execution to the balance sheet</p>
+            </div>
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-subtab="contracts">Contract Management</button>
+                <button class="sub-tab" data-subtab="payments">Payment Management</button>
+                <button class="sub-tab" data-subtab="risk">Risk Register</button>
+            </div>
+            <!-- Contracts -->
+            <div class="sub-content active" id="sub-contracts">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('contractModal')"><i class="fas fa-plus"></i> New Contract</button>
+                </div>
+                    <div class="card">
+                    <div class="card-header"><h3>Prime Contracts</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="primeContractsTable">
+                            <thead><tr><th>Contract #</th><th>Project</th><th>Owner</th><th>Amount (₱)</th><th>Billed (₱)</th><th>Retainage (₱)</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Subcontractor Contracts</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="subContractsTable">
+                            <thead><tr><th>Contract #</th><th>Subcontractor</th><th>Scope</th><th>Amount (₱)</th><th>Paid (₱)</th><th>Insurance</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Payment Management -->
+            <div class="sub-content" id="sub-payments">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('invoiceModal')"><i class="fas fa-file-invoice-dollar"></i> Generate Pay App</button>
+                    <button class="btn btn-outline" onclick="App.openModal('payableModal')"><i class="fas fa-money-check-alt"></i> Process Payable</button>
+                </div>
+                <div class="grid-3">
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-file-invoice fa-2x text-green"></i>
+                            <h4>₱45.8M</h4>
+                            <span>Receivables Outstanding</span>
+                        </div>
+                    </div>
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-hand-holding-usd fa-2x text-red"></i>
+                            <h4>₱32.1M</h4>
+                            <span>Payables Due</span>
+                        </div>
+                    </div>
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-piggy-bank fa-2x text-blue"></i>
+                            <h4>₱18.9M</h4>
+                            <span>Retainage Held</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header"><h3>Owner Pay Applications (Receivables)</h3></div>
+                        <div class="card-body">
+                            <table class="data-table" id="receivablesTable">
+                                <thead><tr><th>Pay App #</th><th>Project</th><th>Period</th><th>Amount (₱)</th><th>Retainage (₱)</th><th>Net Due (₱)</th><th>Status</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Subcontractor Payables</h3></div>
+                        <div class="card-body">
+                            <table class="data-table" id="payablesTable">
+                                <thead><tr><th>Voucher #</th><th>Subcontractor</th><th>Project</th><th>Amount (₱)</th><th>Due Date</th><th>Lien Waiver</th><th>Status</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Risk Register -->
+            <div class="sub-content" id="sub-risk">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('riskModal')"><i class="fas fa-plus"></i> Add Risk</button>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Project Risk Register</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="riskTable">
+                            <thead><tr><th>Risk #</th><th>Project</th><th>Category</th><th>Description</th><th>Probability</th><th>Impact</th><th>Score</th><th>Mitigation</th><th>Owner</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!--  TAB 6: DOCUMENT CONTROL & BIM                 -->
+        <!-- ============================================== -->
+        <section class="tab-content" id="tab-documents">
+            <div class="page-header">
+                <h2>Document Control & BIM</h2>
+                <p>Central repository — drawings, models, transmittals & clash detection</p>
+            </div>
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-subtab="docmanager">Document Manager</button>
+                <button class="sub-tab" data-subtab="bim">BIM Viewer</button>
+                <button class="sub-tab" data-subtab="transmittals">Transmittals</button>
+                <button class="sub-tab" data-subtab="clashes">Clash Detection</button>
+            </div>
+            <!-- Document Manager -->
+            <div class="sub-content active" id="sub-docmanager">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('docUploadModal')"><i class="fas fa-upload"></i> Upload Document</button>
+                    <select class="form-select" id="docCategoryFilter" title="Filter by Category"><option value="">All Categories</option><option>Drawings</option><option>Specifications</option><option>Reports</option><option>Permits</option><option>Photos</option></select>
+                    <select class="form-select" id="docProjectFilter" title="Filter by Project"><option value="">All Projects</option></select>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <table class="data-table" id="documentsTable">
+                            <thead><tr><th>Doc #</th><th>Title</th><th>Category</th><th>Project</th><th>Revision</th><th>Uploaded By</th><th>Date</th><th>Size</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- BIM Viewer -->
+            <div class="sub-content" id="sub-bim">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('bimUploadModal')"><i class="fas fa-upload"></i> Load Model</button>
+                    <button class="btn btn-outline" onclick="App.toggleBIMView('3d')"><i class="fas fa-cube"></i> 3D View</button>
+                    <button class="btn btn-outline" onclick="App.toggleBIMView('4d')"><i class="fas fa-calendar-alt"></i> 4D Schedule</button>
+                    <button class="btn btn-outline" onclick="App.toggleBIMView('5d')"><i class="fas fa-coins"></i> 5D Cost</button>
+                </div>
+                <div class="grid-2">
+                    <div class="card span-2">
+                        <div class="card-header">
+                            <h3><i class="fas fa-cube"></i> 3D/4D/5D Model Viewer</h3>
+                            <div class="bim-controls">
+                                <button class="btn btn-sm btn-outline" onclick="App.bimZoom('in')" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                <button class="btn btn-sm btn-outline" onclick="App.bimZoom('out')" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                <button class="btn btn-sm btn-outline" onclick="App.bimReset()" title="Reset View"><i class="fas fa-compress-arrows-alt"></i></button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="bim-viewer" id="bimViewer">
+                                <div class="bim-canvas" id="bimCanvas">
+                                    <div class="bim-building">
+                                        <div class="bim-floor" data-floor="30"><span>Floor 30 - Roof</span><div class="bim-progress bim-progress-0"></div></div>
+                                        <div class="bim-floor" data-floor="25"><span>Floor 25</span><div class="bim-progress bim-progress-0"></div></div>
+                                        <div class="bim-floor" data-floor="20"><span>Floor 20</span><div class="bim-progress bim-progress-15"></div></div>
+                                        <div class="bim-floor active" data-floor="15"><span>Floor 15 - Active</span><div class="bim-progress bim-progress-65"></div></div>
+                                        <div class="bim-floor" data-floor="10"><span>Floor 10</span><div class="bim-progress bim-progress-100"></div></div>
+                                        <div class="bim-floor" data-floor="5"><span>Floor 5</span><div class="bim-progress bim-progress-100"></div></div>
+                                        <div class="bim-floor" data-floor="1"><span>Floor 1 - Ground</span><div class="bim-progress bim-progress-100"></div></div>
+                                        <div class="bim-floor" data-floor="B1"><span>Basement 1</span><div class="bim-progress bim-progress-100"></div></div>
+                                        <div class="bim-floor" data-floor="B2"><span>Basement 2</span><div class="bim-progress bim-progress-100"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-layer-group fa-2x text-blue"></i>
+                            <h4>2,450</h4>
+                            <span>Total Elements</span>
+                        </div>
+                    </div>
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-exclamation-circle fa-2x text-red"></i>
+                            <h4>3</h4>
+                            <span>Active Clashes</span>
+                        </div>
+                    </div>
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-check-double fa-2x text-green"></i>
+                            <h4>94%</h4>
+                            <span>Model Completion</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Model Properties & Elements</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="bimElementsTable">
+                            <thead><tr><th>Element ID</th><th>Category</th><th>Level</th><th>Material</th><th>Linked WBS</th><th>Cost (₱)</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Transmittals -->
+            <div class="sub-content" id="sub-transmittals">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('transmittalModal')"><i class="fas fa-paper-plane"></i> New Transmittal</button>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <table class="data-table" id="transmittalsTable">
+                            <thead><tr><th>Trans #</th><th>To</th><th>Project</th><th>Description</th><th>Documents</th><th>Date Sent</th><th>Acknowledged</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Clash Detection -->
+            <div class="sub-content" id="sub-clashes">
+                <div class="card">
+                    <div class="card-header"><h3>Automated Clash Detection Results</h3></div>
+                    <div class="card-body">
+                        <div class="toolbar">
+                            <button class="btn btn-primary" onclick="App.runClashDetection()"><i class="fas fa-sync-alt"></i> Run Clash Detection</button>
+                        </div>
+                        <table class="data-table" id="clashesTable">
+                            <thead><tr><th>Clash #</th><th>Discipline A</th><th>Discipline B</th><th>Type</th><th>Location</th><th>Severity</th><th>Assigned To</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!--  TAB 7: RESOURCE & EQUIPMENT                   -->
+        <!-- ============================================== -->
+        <section class="tab-content" id="tab-resources">
+            <div class="page-header">
+                <h2>Resource & Equipment Management</h2>
+                <p>Physical asset tracking — telematics, maintenance, pool management</p>
+            </div>
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-subtab="equipment">Equipment Fleet</button>
+                <button class="sub-tab" data-subtab="maintenance">Maintenance Scheduler</button>
+                <button class="sub-tab" data-subtab="pool">Pool & Reservations</button>
+            </div>
+            <!-- Equipment Fleet -->
+            <div class="sub-content active" id="sub-equipment">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('equipmentModal')"><i class="fas fa-plus"></i> Add Equipment</button>
+                </div>
+                <div class="grid-3">
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-truck fa-2x text-blue"></i>
+                            <h4 id="eqTotal">48</h4>
+                            <span>Total Equipment</span>
+                        </div>
+                    </div>
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-check-circle fa-2x text-green"></i>
+                            <h4 id="eqActive">39</h4>
+                            <span>In Service</span>
+                        </div>
+                    </div>
+                    <div class="card mini-card">
+                        <div class="card-body center">
+                            <i class="fas fa-wrench fa-2x text-orange"></i>
+                            <h4 id="eqMaint">9</h4>
+                            <span>Under Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Equipment Fleet & Telematics</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="equipmentTable">
+                            <thead><tr><th>Asset #</th><th>Type</th><th>Make/Model</th><th>Location</th><th>Hours</th><th>GPS Status</th><th>Next PM</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Maintenance Scheduler -->
+            <div class="sub-content" id="sub-maintenance">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('maintModal')"><i class="fas fa-wrench"></i> Schedule Maintenance</button>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Maintenance Schedule & Alerts</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="maintenanceTable">
+                            <thead><tr><th>WO #</th><th>Equipment</th><th>Type</th><th>Description</th><th>Scheduled</th><th>Technician</th><th>Cost (₱)</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Pool & Reservations -->
+            <div class="sub-content" id="sub-pool">
+                <div class="card">
+                    <div class="card-header"><h3>Equipment Availability & Reservations</h3></div>
+                    <div class="card-body">
+                        <div class="pool-calendar" id="poolCalendar"></div>
+                        <table class="data-table" id="reservationsTable">
+                            <thead><tr><th>Res #</th><th>Equipment</th><th>Project</th><th>From</th><th>To</th><th>Requested By</th><th>Status</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!--  TAB 8: ADMINISTRATION                         -->
+        <!-- ============================================== -->
+        <section class="tab-content" id="tab-admin">
+            <div class="page-header">
+                <h2>Administration & Integration Hub</h2>
+                <p>System configuration — users, roles, integrations & settings</p>
+            </div>
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-subtab="users">Users & Roles</button>
+                <button class="sub-tab" data-subtab="integrations">Integrations</button>
+                <button class="sub-tab" data-subtab="settings">System Settings</button>
+                <button class="sub-tab" data-subtab="audit">Audit Log</button>
+            </div>
+            <!-- Users & Roles -->
+            <div class="sub-content active" id="sub-users">
+                <div class="toolbar">
+                    <button class="btn btn-primary" onclick="App.openModal('userModal')"><i class="fas fa-user-plus"></i> Add User</button>
+                    <button class="btn btn-outline" onclick="App.openModal('roleModal')"><i class="fas fa-shield-alt"></i> Manage Roles</button>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>User Management</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="usersTable">
+                            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Projects</th><th>Last Login</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Integrations -->
+            <div class="sub-content" id="sub-integrations">
+                <div class="card">
+                    <div class="card-header"><h3>Integration Middleware</h3></div>
+                    <div class="card-body">
+                        <div class="integrations-grid" id="integrationsGrid"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- System Settings -->
+            <div class="sub-content" id="sub-settings">
+                <div class="card">
+                    <div class="card-header"><h3>System Configuration</h3></div>
+                    <div class="card-body">
+                        <form id="settingsForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="settingCompany">Company Name</label>
+                                <input type="text" id="settingCompany" class="form-input" value="KDChavit Construction">
+                            </div>
+                            <div class="form-group">
+                                <label for="settingCurrency">Currency</label>
+                                <select id="settingCurrency" class="form-select" title="Currency">
+                                    <option selected>₱ — Philippine Peso (PHP)</option>
+                                    <option>$ — US Dollar (USD)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingTimezone">Timezone</label>
+                                <select id="settingTimezone" class="form-select" title="Timezone">
+                                    <option selected>Asia/Manila (UTC+8)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingFiscalYear">Fiscal Year Start</label>
+                                <select id="settingFiscalYear" class="form-select" title="Fiscal Year Start">
+                                    <option selected>January</option>
+                                    <option>April</option>
+                                    <option>July</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingDateFormat">Date Format</label>
+                                <select id="settingDateFormat" class="form-select" title="Date Format">
+                                    <option selected>MM/DD/YYYY</option>
+                                    <option>DD/MM/YYYY</option>
+                                    <option>YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingVAT">Default Tax Rate (VAT)</label>
+                                <input type="text" id="settingVAT" class="form-input" value="12%">
+                            </div>
+                            <div class="form-group">
+                                <label for="settingRetention">Retention Rate</label>
+                                <input type="text" id="settingRetention" class="form-input" value="10%">
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="App.saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- Audit Log -->
+            <div class="sub-content" id="sub-audit">
+                <div class="card">
+                    <div class="card-header"><h3>System Audit Log</h3></div>
+                    <div class="card-body">
+                        <table class="data-table" id="auditTable">
+                            <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Module</th><th>Details</th><th>IP Address</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!--  MODAL TEMPLATES                               -->
+        <!-- ============================================== -->
+        <!-- Generic Modal Backdrop -->
+        <div class="modal-backdrop" id="modalBackdrop" onclick="App.closeAllModals()"></div>
+
+        <!-- Bid Modal -->
+        <div class="modal" id="bidModal">
+            <div class="modal-header"><h3>New Bid</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="bidForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="bidProject">Project Name</label><input type="text" id="bidProject" class="form-input" required></div>
+                        <div class="form-group"><label for="bidClient">Client</label><input type="text" id="bidClient" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="bidEstimatedCost">Estimated Cost (₱)</label><input type="number" id="bidEstimatedCost" class="form-input" required></div>
+                        <div class="form-group"><label for="bidPrice">Bid Price (₱)</label><input type="number" id="bidPrice" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="bidDueDate">Due Date</label><input type="date" id="bidDueDate" class="form-input" required></div>
+                        <div class="form-group"><label for="bidCategory">Category</label>
+                            <select id="bidCategory" class="form-select"><option>Commercial</option><option>Residential</option><option>Infrastructure</option><option>Industrial</option></select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label for="bidNotes">Notes</label><textarea id="bidNotes" class="form-input" rows="3"></textarea></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveBid()"><i class="fas fa-save"></i> Save Bid</button>
+            </div>
+        </div>
+
+        <!-- Daily Report Modal -->
+        <div class="modal" id="dailyReportModal">
+            <div class="modal-header"><h3>New Daily Report</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="dailyReportForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="dailyProject">Project</label><select id="dailyProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option></select></div>
+                        <div class="form-group"><label for="dailyDate">Date</label><input type="date" id="dailyDate" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="dailyWeather">Weather</label><select id="dailyWeather" class="form-select"><option>Clear</option><option>Partly Cloudy</option><option>Rainy</option><option>Typhoon Signal</option></select></div>
+                        <div class="form-group"><label for="dailyTemp">Temperature</label><input type="text" id="dailyTemp" class="form-input" placeholder="e.g. 32°C"></div>
+                    </div>
+                    <h4>Labor</h4>
+                    <div class="form-row">
+                        <div class="form-group"><label for="dailyWorkers">Workers On Site</label><input type="number" id="dailyWorkers" class="form-input"></div>
+                        <div class="form-group"><label for="dailyManHours">Total Man-Hours</label><input type="number" id="dailyManHours" class="form-input"></div>
+                    </div>
+                    <h4>Equipment</h4>
+                    <div class="form-row">
+                        <div class="form-group"><label for="dailyEquipUnits">Equipment Units Used</label><input type="number" id="dailyEquipUnits" class="form-input"></div>
+                        <div class="form-group"><label for="dailyEquipHours">Total Equipment Hours</label><input type="number" id="dailyEquipHours" class="form-input"></div>
+                    </div>
+                    <h4>Materials Received</h4>
+                    <div class="form-group"><label for="dailyMaterialDesc">Description</label><textarea id="dailyMaterialDesc" class="form-input" rows="2" placeholder="e.g. 500 bags cement, 20 tons rebar..."></textarea></div>
+                    <div class="form-group"><label for="dailyMaterialValue">Material Value (₱)</label><input type="number" id="dailyMaterialValue" class="form-input"></div>
+                    <div class="form-group"><label for="dailyWorkAccomplished">Work Accomplished</label><textarea id="dailyWorkAccomplished" class="form-input" rows="3"></textarea></div>
+                    <div class="form-group"><label for="dailyIssues">Issues / Delays</label><textarea id="dailyIssues" class="form-input" rows="2"></textarea></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveDailyReport()"><i class="fas fa-save"></i> Save Report</button>
+            </div>
+        </div>
+
+        <!-- Change Order Modal -->
+        <div class="modal" id="changeOrderModal">
+            <div class="modal-header"><h3>New Change Order</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="changeOrderForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="coProject">Project</label><select id="coProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option></select></div>
+                        <div class="form-group"><label for="coRequestedBy">Requested By</label><input type="text" id="coRequestedBy" class="form-input" required></div>
+                    </div>
+                    <div class="form-group"><label for="coDescription">Description</label><textarea id="coDescription" class="form-input" rows="3" required></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="coCostImpact">Cost Impact (₱)</label><input type="number" id="coCostImpact" class="form-input" required></div>
+                        <div class="form-group"><label for="coScheduleImpact">Schedule Impact (days)</label><input type="number" id="coScheduleImpact" class="form-input"></div>
+                    </div>
+                    <div class="form-group"><label for="coJustification">Justification</label><textarea id="coJustification" class="form-input" rows="2"></textarea></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveChangeOrder()"><i class="fas fa-save"></i> Submit CO</button>
+            </div>
+        </div>
+
+        <!-- RFI Modal -->
+        <div class="modal" id="rfiModal">
+            <div class="modal-header"><h3>New RFI</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="rfiForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="rfiProject">Project</label><select id="rfiProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option></select></div>
+                        <div class="form-group"><label for="rfiTo">To (Recipient)</label><input type="text" id="rfiTo" class="form-input" required></div>
+                    </div>
+                    <div class="form-group"><label for="rfiSubject">Subject</label><input type="text" id="rfiSubject" class="form-input" required></div>
+                    <div class="form-group"><label for="rfiQuestion">Question / Details</label><textarea id="rfiQuestion" class="form-input" rows="4" required></textarea></div>
+                    <div class="form-group"><label for="rfiDueDate">Response Due</label><input type="date" id="rfiDueDate" class="form-input"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveRFI()"><i class="fas fa-paper-plane"></i> Submit RFI</button>
+            </div>
+        </div>
+
+        <!-- Contract Modal -->
+        <div class="modal" id="contractModal">
+            <div class="modal-header"><h3>New Contract</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="contractForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="contractType">Contract Type</label><select id="contractType" class="form-select"><option>Prime Contract</option><option>Subcontract</option></select></div>
+                        <div class="form-group"><label for="contractProject">Project</label><select id="contractProject" class="form-select"><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="contractParty">Party Name</label><input type="text" id="contractParty" class="form-input" required></div>
+                        <div class="form-group"><label for="contractAmount">Contract Amount (₱)</label><input type="number" id="contractAmount" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="contractStart">Start Date</label><input type="date" id="contractStart" class="form-input"></div>
+                        <div class="form-group"><label for="contractEnd">End Date</label><input type="date" id="contractEnd" class="form-input"></div>
+                    </div>
+                    <div class="form-group"><label for="contractScope">Scope of Work</label><textarea id="contractScope" class="form-input" rows="3"></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="contractRetention">Retention (%)</label><input type="number" id="contractRetention" class="form-input" value="10"></div>
+                        <div class="form-group"><label for="contractVAT">VAT (%)</label><input type="number" id="contractVAT" class="form-input" value="12"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveContract()"><i class="fas fa-save"></i> Save Contract</button>
+            </div>
+        </div>
+
+        <!-- Risk Modal -->
+        <div class="modal" id="riskModal">
+            <div class="modal-header"><h3>Add Risk</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="riskForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="riskProject">Project</label><select id="riskProject" class="form-select"><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option></select></div>
+                        <div class="form-group"><label for="riskCategory">Category</label><select id="riskCategory" class="form-select"><option>Financial</option><option>Environmental</option><option>Safety</option><option>Schedule</option><option>Political</option><option>Technical</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="riskDescription">Description</label><textarea id="riskDescription" class="form-input" rows="3" required></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="riskProb">Probability</label><select id="riskProb" class="form-select"><option>Low</option><option>Medium</option><option>High</option><option>Very High</option></select></div>
+                        <div class="form-group"><label for="riskImpact">Impact</label><select id="riskImpact" class="form-select"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="riskMitigation">Mitigation Plan</label><textarea id="riskMitigation" class="form-input" rows="2"></textarea></div>
+                    <div class="form-group"><label for="riskOwner">Risk Owner</label><input type="text" id="riskOwner" class="form-input"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveRisk()"><i class="fas fa-save"></i> Save Risk</button>
+            </div>
+        </div>
+
+        <!-- Equipment Modal -->
+        <div class="modal" id="equipmentModal">
+            <div class="modal-header"><h3>Add Equipment</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="equipmentForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="equipType">Equipment Type</label><select id="equipType" class="form-select"><option>Excavator</option><option>Crane</option><option>Bulldozer</option><option>Dump Truck</option><option>Concrete Mixer</option><option>Generator</option><option>Compactor</option></select></div>
+                        <div class="form-group"><label for="equipMake">Make / Model</label><input type="text" id="equipMake" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="equipSerial">Serial Number</label><input type="text" id="equipSerial" class="form-input"></div>
+                        <div class="form-group"><label for="equipYear">Year</label><input type="number" id="equipYear" class="form-input"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="equipLocation">Current Location</label><input type="text" id="equipLocation" class="form-input"></div>
+                        <div class="form-group"><label for="equipRate">Hourly Rate (₱)</label><input type="number" id="equipRate" class="form-input"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveEquipment()"><i class="fas fa-save"></i> Save Equipment</button>
+            </div>
+        </div>
+
+        <!-- User Modal -->
+        <div class="modal" id="userModal">
+            <div class="modal-header"><h3>Add User</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="userFirstName">First Name</label><input type="text" id="userFirstName" class="form-input" required></div>
+                        <div class="form-group"><label for="userLastName">Last Name</label><input type="text" id="userLastName" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="userEmail">Email</label><input type="email" id="userEmail" class="form-input" required></div>
+                        <div class="form-group"><label for="userPhone">Phone</label><input type="tel" id="userPhone" class="form-input"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="userRole">Role</label><select id="userRole" class="form-select"><option>System Administrator</option><option>Project Manager</option><option>Site Engineer</option><option>Foreman</option><option>Accountant</option><option>CFO</option><option>Viewer</option></select></div>
+                        <div class="form-group"><label for="userDept">Department</label><select id="userDept" class="form-select"><option>Executive</option><option>Engineering</option><option>Operations</option><option>Finance</option><option>Safety</option><option>HR</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="userProjects">Assigned Projects</label><input type="text" id="userProjects" class="form-input" placeholder="e.g. Skyline Tower, BGC Residences"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveUser()"><i class="fas fa-user-plus"></i> Create User</button>
+            </div>
+        </div>
+
+        <!-- Task Modal -->
+        <div class="modal" id="taskModal">
+            <div class="modal-header"><h3>Add Task</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="taskForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="taskProject">Project</label><select id="taskProject" class="form-select"><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option></select></div>
+                        <div class="form-group"><label for="taskWBS">WBS Code</label><input type="text" id="taskWBS" class="form-input" placeholder="e.g. 1.3.2"></div>
+                    </div>
+                    <div class="form-group"><label for="taskName">Task Name</label><input type="text" id="taskName" class="form-input" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="taskStart">Start Date</label><input type="date" id="taskStart" class="form-input" required></div>
+                        <div class="form-group"><label for="taskEnd">End Date</label><input type="date" id="taskEnd" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="taskResources">Assigned Resources</label><input type="text" id="taskResources" class="form-input"></div>
+                        <div class="form-group"><label for="taskPred">Predecessors</label><input type="text" id="taskPred" class="form-input" placeholder="e.g. Task 1.2.1"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveTask()"><i class="fas fa-save"></i> Save Task</button>
+            </div>
+        </div>
+
+        <!-- Inspection Modal -->
+        <div class="modal" id="inspectionModal">
+            <div class="modal-header"><h3>New Inspection</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="inspectionForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="inspectionProject">Project</label><select id="inspectionProject" class="form-select"><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option></select></div>
+                        <div class="form-group"><label for="inspectionType">Inspection Type</label><select id="inspectionType" class="form-select"><option>Concrete Slump Test</option><option>Scaffolding Inspection</option><option>Electrical Wiring</option><option>Rebar Placement</option><option>Formwork Check</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="inspectionDate">Date</label><input type="date" id="inspectionDate" class="form-input" required></div>
+                        <div class="form-group"><label for="inspectionInspector">Inspector</label><input type="text" id="inspectionInspector" class="form-input" required></div>
+                    </div>
+                    <div class="form-group"><label for="inspectionFindings">Findings</label><textarea id="inspectionFindings" class="form-input" rows="3"></textarea></div>
+                    <div class="form-group"><label for="inspectionResult">Result</label><select id="inspectionResult" class="form-select"><option>Pass</option><option>Fail</option><option>Conditional</option></select></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveInspection()"><i class="fas fa-save"></i> Save Inspection</button>
+            </div>
+        </div>
+
+        <!-- Incident Modal -->
+        <div class="modal" id="incidentModal">
+            <div class="modal-header"><h3>Report Incident</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="incidentForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="incidentProject">Project</label><select id="incidentProject" class="form-select"><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option></select></div>
+                        <div class="form-group"><label for="incidentDateTime">Date & Time</label><input type="datetime-local" id="incidentDateTime" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="incidentType">Type</label><select id="incidentType" class="form-select"><option>Near Miss</option><option>First Aid</option><option>Medical Treatment</option><option>Lost Time</option><option>Property Damage</option></select></div>
+                        <div class="form-group"><label for="incidentSeverity">Severity</label><select id="incidentSeverity" class="form-select"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="incidentDescription">Description</label><textarea id="incidentDescription" class="form-input" rows="3" required></textarea></div>
+                    <div class="form-group"><label for="incidentPersons">Persons Involved</label><input type="text" id="incidentPersons" class="form-input"></div>
+                    <div class="form-group"><label for="incidentActions">Immediate Actions Taken</label><textarea id="incidentActions" class="form-input" rows="2"></textarea></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-warning" onclick="App.saveIncident()"><i class="fas fa-exclamation-triangle"></i> Submit Report</button>
+            </div>
+        </div>
+
+        <!-- QTO Modal -->
+        <div class="modal" id="qtoModal">
+            <div class="modal-header"><h3>New QTO Entry</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="qtoForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="qtoItem">Item Name</label><input type="text" id="qtoItem" class="form-input" required></div>
+                        <div class="form-group"><label for="qtoProject">Project</label><select id="qtoProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="qtoDesc">Description</label><input type="text" id="qtoDesc" class="form-input" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="qtoUnit">Unit</label><select id="qtoUnit" class="form-select"><option>cu.m.</option><option>sq.m.</option><option>kg</option><option>pcs</option><option>lin.m.</option><option>lot</option></select></div>
+                        <div class="form-group"><label for="qtoQty">Quantity</label><input type="number" id="qtoQty" class="form-input" required></div>
+                    </div>
+                    <div class="form-group"><label for="qtoCost">Unit Cost (₱)</label><input type="number" id="qtoCost" class="form-input" required></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveQTO()"><i class="fas fa-save"></i> Save QTO</button>
+            </div>
+        </div>
+
+        <!-- Quote Modal -->
+        <div class="modal" id="quoteModal">
+            <div class="modal-header"><h3>Request Quote</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="quoteForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="quoteSupplier">Supplier Name</label><input type="text" id="quoteSupplier" class="form-input" required></div>
+                        <div class="form-group"><label for="quoteCategory">Category</label><select id="quoteCategory" class="form-select"><option>Cement & Concrete</option><option>Rebar & Steel</option><option>Electrical Materials</option><option>Plumbing Materials</option><option>Formwork</option><option>Equipment Rental</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="quoteDesc">Description / Items Required</label><textarea id="quoteDesc" class="form-input" rows="3" required></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="quoteValidity">Quote Valid Until</label><input type="date" id="quoteValidity" class="form-input" required></div>
+                        <div class="form-group"><label for="quoteProject">Project</label><select id="quoteProject" class="form-select"><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option></select></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveQuote()"><i class="fas fa-paper-plane"></i> Request Quote</button>
+            </div>
+        </div>
+
+        <!-- Tender Modal -->
+        <div class="modal" id="tenderModal">
+            <div class="modal-header"><h3>Create Tender</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="tenderForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="tenderProject">Project</label><select id="tenderProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>Cebu IT Park Tower 3</option></select></div>
+                        <div class="form-group"><label for="tenderScope">Scope of Work</label><input type="text" id="tenderScope" class="form-input" required></div>
+                    </div>
+                    <div class="form-group"><label for="tenderDesc">Tender Description</label><textarea id="tenderDesc" class="form-input" rows="3" required></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="tenderIssue">Issue Date</label><input type="date" id="tenderIssue" class="form-input" required></div>
+                        <div class="form-group"><label for="tenderClose">Closing Date</label><input type="date" id="tenderClose" class="form-input" required></div>
+                    </div>
+                    <div class="form-group"><label for="tenderBudget">Estimated Budget (₱)</label><input type="number" id="tenderBudget" class="form-input"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveTender()"><i class="fas fa-save"></i> Create Tender</button>
+            </div>
+        </div>
+
+        <!-- Submittal Modal -->
+        <div class="modal" id="submittalModal">
+            <div class="modal-header"><h3>New Submittal</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="submittalForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="submittalProject">Project</label><select id="submittalProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option></select></div>
+                        <div class="form-group"><label for="submittalSpec">Spec Section</label><input type="text" id="submittalSpec" class="form-input" placeholder="e.g. 08 44 13" required></div>
+                    </div>
+                    <div class="form-group"><label for="submittalDesc">Description</label><input type="text" id="submittalDesc" class="form-input" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="submittalReviewer">Reviewer</label><input type="text" id="submittalReviewer" class="form-input" required></div>
+                        <div class="form-group"><label for="submittalType">Type</label><select id="submittalType" class="form-select"><option>Shop Drawings</option><option>Product Data</option><option>Samples</option><option>Test Reports</option><option>Certificates</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="submittalDocs">Attached Documents</label><input type="file" id="submittalDocs" class="form-input" multiple></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveSubmittal()"><i class="fas fa-file-upload"></i> Submit</button>
+            </div>
+        </div>
+
+        <!-- Safety Observation Modal -->
+        <div class="modal" id="safetyObsModal">
+            <div class="modal-header"><h3>Safety Observation</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="safetyObsForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="safetyProject">Project</label><select id="safetyProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option></select></div>
+                        <div class="form-group"><label for="safetyDate">Date</label><input type="date" id="safetyDate" class="form-input" required></div>
+                    </div>
+                    <div class="form-group"><label for="safetyHazard">Hazard Observed</label><textarea id="safetyHazard" class="form-input" rows="2" required></textarea></div>
+                    <div class="form-group"><label for="safetyLocation">Location / Area</label><input type="text" id="safetyLocation" class="form-input" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="safetyReportedBy">Reported By</label><input type="text" id="safetyReportedBy" class="form-input" required></div>
+                        <div class="form-group"><label for="safetyRisk">Risk Level</label><select id="safetyRisk" class="form-select"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="safetyAction">Corrective Action Required</label><textarea id="safetyAction" class="form-input" rows="2" required></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="safetyAssignTo">Assign To</label><input type="text" id="safetyAssignTo" class="form-input" required></div>
+                        <div class="form-group"><label for="safetyDueDate">Due Date</label><input type="date" id="safetyDueDate" class="form-input" required></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveSafetyObs()"><i class="fas fa-save"></i> Save Observation</button>
+            </div>
+        </div>
+
+        <!-- Invoice/Pay App Modal -->
+        <div class="modal" id="invoiceModal">
+            <div class="modal-header"><h3>Generate Pay Application</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="invoiceForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="invoiceProject">Project</label><select id="invoiceProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option><option>Cebu IT Park Tower 3</option></select></div>
+                        <div class="form-group"><label for="billingPeriod">Billing Period</label><input type="text" id="billingPeriod" class="form-input" placeholder="e.g., 2026-02" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="invoiceWorkComplete">Work Completed (%)</label><input type="number" id="invoiceWorkComplete" class="form-input" min="0" max="100" required></div>
+                        <div class="form-group"><label for="invoiceContractAmt">Contract Amount (₱)</label><input type="number" id="invoiceContractAmt" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="invoiceAmountDue">Amount Due (₱)</label><input type="number" id="invoiceAmountDue" class="form-input" required></div>
+                        <div class="form-group"><label for="invoiceRetention">Retention (10%)</label><input type="number" id="invoiceRetention" class="form-input" readonly></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="invoiceVAT">VAT (12%)</label><input type="number" id="invoiceVAT" class="form-input" readonly></div>
+                        <div class="form-group"><label for="invoiceNetAmount">Net Amount (₱)</label><input type="number" id="invoiceNetAmount" class="form-input" readonly></div>
+                    </div>
+                    <div class="form-group"><label for="invoiceNotes">Notes</label><textarea id="invoiceNotes" class="form-input" rows="2"></textarea></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.generatePayApp()"><i class="fas fa-file-invoice-dollar"></i> Generate & Submit</button>
+            </div>
+        </div>
+
+        <!-- Payable Modal -->
+        <div class="modal" id="payableModal">
+            <div class="modal-header"><h3>Process Payable</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="payableForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="payableSubcon">Subcontractor</label><select id="payableSubcon" class="form-select" required><option>PhilSteel Erectors Inc</option><option>AquaPipe Plumbing Co</option><option>PowerGrid Electrical</option><option>CebuPave Inc</option></select></div>
+                        <div class="form-group"><label for="payableProject">Project</label><select id="payableProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="payableInvoiceNum">Invoice Number</label><input type="text" id="payableInvoiceNum" class="form-input" required></div>
+                        <div class="form-group"><label for="payableInvoiceDate">Invoice Date</label><input type="date" id="payableInvoiceDate" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="payableAmount">Amount (₱)</label><input type="number" id="payableAmount" class="form-input" required></div>
+                        <div class="form-group"><label for="payableDueDate">Due Date</label><input type="date" id="payableDueDate" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="payableLienWaiver">Lien Waiver Status</label><select id="payableLienWaiver" class="form-select"><option>Received</option><option>Pending</option><option>Not Required</option></select></div>
+                        <div class="form-group"><label for="payablePaymentMethod">Payment Method</label><select id="payablePaymentMethod" class="form-select"><option>Check</option><option>Bank Transfer</option><option>Online Banking</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="payableDesc">Description</label><textarea id="payableDesc" class="form-input" rows="2"></textarea></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.processPayable()"><i class="fas fa-money-check-alt"></i> Process Payment</button>
+            </div>
+        </div>
+
+        <!-- Maintenance Modal -->
+        <div class="modal" id="maintModal">
+            <div class="modal-header"><h3>Schedule Maintenance</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="maintForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="maintEquip">Equipment</label><select id="maintEquip" class="form-select" required><option>Komatsu PC200-10 (EQ-001)</option><option>Tower Crane Liebherr (EQ-002)</option><option>Hino Dump Truck (EQ-003)</option><option>Caterpillar D6T (EQ-005)</option></select></div>
+                        <div class="form-group"><label for="maintType">Type</label><select id="maintType" class="form-select"><option>Preventive</option><option>Corrective</option><option>Inspection</option><option>Emergency</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="maintDesc">Description</label><textarea id="maintDesc" class="form-input" rows="2" required></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="maintDate">Scheduled Date</label><input type="date" id="maintDate" class="form-input" required></div>
+                        <div class="form-group"><label for="maintTech">Technician</label><input type="text" id="maintTech" class="form-input" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="maintCost">Estimated Cost (₱)</label><input type="number" id="maintCost" class="form-input"></div>
+                        <div class="form-group"><label for="maintDuration">Estimated Duration (hrs)</label><input type="number" id="maintDuration" class="form-input"></div>
+                    </div>
+                    <div class="form-group"><label for="maintParts">Parts Required</label><textarea id="maintParts" class="form-input" rows="2"></textarea></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.scheduleMaintenance()"><i class="fas fa-wrench"></i> Schedule</button>
+            </div>
+        </div>
+
+        <!-- Transmittal Modal -->
+        <div class="modal" id="transmittalModal">
+            <div class="modal-header"><h3>New Transmittal</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="transmittalForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="transmittalTo">To (Recipient)</label><input type="text" id="transmittalTo" class="form-input" required></div>
+                        <div class="form-group"><label for="transmittalProject">Project</label><select id="transmittalProject" class="form-select" required><option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option><option>NLEX Extension</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="transmittalSubject">Subject / Description</label><input type="text" id="transmittalSubject" class="form-input" required></div>
+                    <div class="form-group"><label for="transmittalDocs">Documents to Transmit</label><textarea id="transmittalDocs" class="form-input" rows="3" placeholder="List documents being transmitted..." required></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="transmittalDelivery">Delivery Method</label><select id="transmittalDelivery" class="form-select"><option>Email</option><option>Courier</option><option>Hand Delivery</option><option>Portal Upload</option></select></div>
+                        <div class="form-group"><label for="transmittalPriority">Priority</label><select id="transmittalPriority" class="form-select"><option>Normal</option><option>Urgent</option><option>High</option></select></div>
+                    </div>
+                    <div class="form-group"><label for="transmittalRemarks">Remarks</label><textarea id="transmittalRemarks" class="form-input" rows="2"></textarea></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.sendTransmittal()"><i class="fas fa-paper-plane"></i> Send Transmittal</button>
+            </div>
+        </div>
+
+        <!-- Role Modal -->
+        <div class="modal" id="roleModal">
+            <div class="modal-header"><h3>Manage Roles & Permissions</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <div class="role-section">
+                    <h4>System Roles</h4>
+                    <div class="role-grid">
+                        <div class="role-item">
+                            <div class="role-item-info"><strong>System Administrator</strong><span class="role-item-desc">Full system access</span></div>
+                            <button class="btn btn-sm btn-outline" onclick="App.editRole('admin')" aria-label="Edit Admin Role"><i class="fas fa-edit"></i></button>
+                        </div>
+                        <div class="role-item">
+                            <div class="role-item-info"><strong>Project Manager</strong><span class="role-item-desc">Manage assigned projects</span></div>
+                            <button class="btn btn-sm btn-outline" onclick="App.editRole('pm')" aria-label="Edit PM Role"><i class="fas fa-edit"></i></button>
+                        </div>
+                        <div class="role-item">
+                            <div class="role-item-info"><strong>Foreman</strong><span class="role-item-desc">Field operations only</span></div>
+                            <button class="btn btn-sm btn-outline" onclick="App.editRole('foreman')" aria-label="Edit Foreman Role"><i class="fas fa-edit"></i></button>
+                        </div>
+                        <div class="role-item">
+                            <div class="role-item-info"><strong>Accountant</strong><span class="role-item-desc">Financial module access</span></div>
+                            <button class="btn btn-sm btn-outline" onclick="App.editRole('accountant')" aria-label="Edit Accountant Role"><i class="fas fa-edit"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="App.createNewRole()"><i class="fas fa-plus"></i> Create New Role</button>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Close</button>
+            </div>
+        </div>
+
+        <!-- Document Upload Modal -->
+        <div class="modal" id="docUploadModal">
+            <div class="modal-header"><h3>Upload Document</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="docUploadForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="docTitle">Document Title</label><input type="text" id="docTitle" class="form-input" required></div>
+                        <div class="form-group"><label for="docCategory">Category</label>
+                            <select id="docCategory" class="form-select" required>
+                                <option value="">Select Category</option>
+                                <option>Drawings</option><option>Specifications</option><option>Reports</option>
+                                <option>Permits</option><option>Photos</option><option>Contracts</option>
+                                <option>Shop Drawings</option><option>As-Built</option><option>Manuals</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="docProject">Project</label>
+                            <select id="docProject" class="form-select" required>
+                                <option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option>
+                                <option>NLEX Extension Segment 4</option><option>SM Clark Expansion</option>
+                                <option>Cebu IT Park Tower 3</option><option>Davao Coastal Road</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="docRevision">Revision</label><input type="text" id="docRevision" class="form-input" placeholder="e.g. Rev 1" required></div>
+                    </div>
+                    <div class="form-group"><label for="docDescription">Description</label><textarea id="docDescription" class="form-input" rows="2"></textarea></div>
+                    <div class="form-group">
+                        <label for="docFile">Select File(s)</label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <i class="fas fa-cloud-upload-alt fa-2x upload-icon"></i>
+                            <p class="upload-title">Drag & drop files here or click to browse</p>
+                            <p class="upload-hint">Supports PDF, DWG, DXF, IFC, JPG, PNG, XLSX up to 500MB</p>
+                            <input type="file" id="docFile" class="form-input upload-file-input" multiple>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="docTags">Tags</label><input type="text" id="docTags" class="form-input" placeholder="e.g. structural, approved, final"></div>
+                        <div class="form-group"><label for="docAccess">Access Level</label>
+                            <select id="docAccess" class="form-select">
+                                <option>All Team Members</option><option>Project Managers Only</option>
+                                <option>Executives Only</option><option>External Shared</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveDocument()"><i class="fas fa-upload"></i> Upload Document</button>
+            </div>
+        </div>
+
+        <!-- BIM Model Upload Modal -->
+        <div class="modal" id="bimUploadModal">
+            <div class="modal-header"><h3>Load BIM Model</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="bimUploadForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="bimProject">Project</label>
+                            <select id="bimProject" class="form-select" required>
+                                <option>Skyline Tower Makati</option><option>BGC Residences Phase 2</option>
+                                <option>Cebu IT Park Tower 3</option><option>Davao Coastal Road</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="bimFormat">Model Format</label>
+                            <select id="bimFormat" class="form-select">
+                                <option>IFC (Industry Foundation Classes)</option>
+                                <option>Revit (.rvt)</option><option>Tekla (.tekla)</option>
+                                <option>ArchiCAD (.pln)</option><option>Navisworks (.nwd)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label for="bimModelName">Model Name</label><input type="text" id="bimModelName" class="form-input" placeholder="e.g. Skyline Tower - Structural Model" required></div>
+                    <div class="form-group">
+                        <label for="bimFile">Model File</label>
+                        <div class="file-upload-area">
+                            <i class="fas fa-cube fa-2x upload-icon"></i>
+                            <p class="upload-title">Select BIM model file</p>
+                            <p class="upload-hint">Supports IFC, RVT, NWD, TEKLA up to 2GB</p>
+                            <input type="file" id="bimFile" class="form-input upload-file-input">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="bimDiscipline">Discipline</label>
+                            <select id="bimDiscipline" class="form-select">
+                                <option>Architecture</option><option>Structural</option>
+                                <option>MEP</option><option>Civil</option><option>Combined</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="bimVersion">Version</label><input type="text" id="bimVersion" class="form-input" placeholder="e.g. v2.1"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.loadBIMModel()"><i class="fas fa-cube"></i> Load Model</button>
+            </div>
+        </div>
+
+        <!-- Role Edit Modal -->
+        <div class="modal" id="roleEditModal">
+            <div class="modal-header"><h3 id="roleEditTitle">Edit Role Permissions</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="roleEditForm">
+                    <div class="form-group"><label for="roleEditName">Role Name</label><input type="text" id="roleEditName" class="form-input" required></div>
+                    <div class="form-group"><label for="roleEditDesc">Description</label><input type="text" id="roleEditDesc" class="form-input"></div>
+                    <h4 class="perm-heading">Module Permissions</h4>
+                    <div class="permissions-grid" id="permissionsGrid">
+                        <div class="permission-row">
+                            <span class="perm-module">Dashboard</span>
+                            <label class="perm-check"><input type="checkbox" id="permDashView" checked> View</label>
+                            <label class="perm-check"><input type="checkbox" id="permDashExport" checked> Export</label>
+                        </div>
+                        <div class="permission-row">
+                            <span class="perm-module">Preconstruction</span>
+                            <label class="perm-check"><input type="checkbox" id="permPreconView" checked> View</label>
+                            <label class="perm-check"><input type="checkbox" id="permPreconCreate" checked> Create</label>
+                            <label class="perm-check"><input type="checkbox" id="permPreconEdit" checked> Edit</label>
+                            <label class="perm-check"><input type="checkbox" id="permPreconDelete"> Delete</label>
+                        </div>
+                        <div class="permission-row">
+                            <span class="perm-module">Project Controls</span>
+                            <label class="perm-check"><input type="checkbox" id="permProjView" checked> View</label>
+                            <label class="perm-check"><input type="checkbox" id="permProjCreate" checked> Create</label>
+                            <label class="perm-check"><input type="checkbox" id="permProjEdit" checked> Edit</label>
+                            <label class="perm-check"><input type="checkbox" id="permProjApprove"> Approve</label>
+                        </div>
+                        <div class="permission-row">
+                            <span class="perm-module">Field Management</span>
+                            <label class="perm-check"><input type="checkbox" id="permFieldView" checked> View</label>
+                            <label class="perm-check"><input type="checkbox" id="permFieldCreate" checked> Create</label>
+                            <label class="perm-check"><input type="checkbox" id="permFieldEdit"> Edit</label>
+                            <label class="perm-check"><input type="checkbox" id="permFieldApprove"> Approve</label>
+                        </div>
+                        <div class="permission-row">
+                            <span class="perm-module">Financial</span>
+                            <label class="perm-check"><input type="checkbox" id="permFinView"> View</label>
+                            <label class="perm-check"><input type="checkbox" id="permFinCreate"> Create</label>
+                            <label class="perm-check"><input type="checkbox" id="permFinEdit"> Edit</label>
+                            <label class="perm-check"><input type="checkbox" id="permFinApprove"> Approve</label>
+                        </div>
+                        <div class="permission-row">
+                            <span class="perm-module">Documents & BIM</span>
+                            <label class="perm-check"><input type="checkbox" id="permDocView" checked> View</label>
+                            <label class="perm-check"><input type="checkbox" id="permDocUpload" checked> Upload</label>
+                            <label class="perm-check"><input type="checkbox" id="permDocDelete"> Delete</label>
+                        </div>
+                        <div class="permission-row">
+                            <span class="perm-module">Resources</span>
+                            <label class="perm-check"><input type="checkbox" id="permResView" checked> View</label>
+                            <label class="perm-check"><input type="checkbox" id="permResManage"> Manage</label>
+                        </div>
+                        <div class="permission-row">
+                            <span class="perm-module">Administration</span>
+                            <label class="perm-check"><input type="checkbox" id="permAdminView"> View</label>
+                            <label class="perm-check"><input type="checkbox" id="permAdminManage"> Manage</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveRolePermissions()"><i class="fas fa-save"></i> Save Permissions</button>
+            </div>
+        </div>
+
+        <!-- New Role Modal -->
+        <div class="modal" id="newRoleModal">
+            <div class="modal-header"><h3>Create New Role</h3><button class="modal-close" onclick="App.closeAllModals()">&times;</button></div>
+            <div class="modal-body">
+                <form id="newRoleForm">
+                    <div class="form-group"><label for="newRoleName">Role Name</label><input type="text" id="newRoleName" class="form-input" required placeholder="e.g. Safety Officer"></div>
+                    <div class="form-group"><label for="newRoleDesc">Description</label><input type="text" id="newRoleDesc" class="form-input" placeholder="Brief description of role responsibilities"></div>
+                    <div class="form-group"><label for="newRoleBase">Base Template</label>
+                        <select id="newRoleBase" class="form-select">
+                            <option value="">Start from scratch</option>
+                            <option>System Administrator</option><option>Project Manager</option>
+                            <option>Foreman</option><option>Accountant</option><option>Viewer</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.saveNewRole()"><i class="fas fa-plus"></i> Create Role</button>
+            </div>
+        </div>
+
+        <!-- Notifications Modal -->
+        <div class="modal" id="notificationsModal">
+            <div class="modal-header">
+                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                <button class="modal-close" onclick="App.closeAllModals()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="notificationsList"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.markAllNotificationsRead()"><i class="fas fa-check-double"></i> Mark All Read</button>
+                <button class="btn btn-primary" onclick="App.closeAllModals()">Close</button>
+            </div>
+        </div>
+
+        <!-- Messages Modal -->
+        <div class="modal" id="messagesModal">
+            <div class="modal-header">
+                <h3><i class="fas fa-envelope"></i> Messages</h3>
+                <button class="modal-close" onclick="App.closeAllModals()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="messages-container">
+                    <div class="messages-list" id="messagesList"></div>
+                    <div class="messages-content">
+                        <div class="message-view" id="messageContent">
+                            <div class="message-empty">
+                                <i class="fas fa-inbox fa-3x"></i>
+                                <p>Select a message to view</p>
+                            </div>
+                        </div>
+                        <div class="message-actions">
+                            <button class="btn btn-primary" onclick="App.openNewMessageModal()"><i class="fas fa-paper-plane"></i> New Message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Message Modal -->
+        <div class="modal" id="newMessageModal">
+            <div class="modal-header">
+                <h3><i class="fas fa-paper-plane"></i> New Message</h3>
+                <button class="modal-close" onclick="App.closeAllModals()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newMessageForm">
+                    <div class="form-group">
+                        <label for="msgRecipient">To</label>
+                        <select id="msgRecipient" class="form-input" required title="Select Recipient">
+                            <option value="">Select recipient...</option>
+                            <option>Engr. Marco Reyes</option>
+                            <option>Engr. Sarah Villanueva</option>
+                            <option>Engr. James dela Cruz</option>
+                            <option>Engr. Liza Santos</option>
+                            <option>Engr. Ramon Gonzales</option>
+                            <option>Engr. Maria Lopez</option>
+                            <option>Admin Team</option>
+                            <option>Site Supervisors</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="msgSubject">Subject</label>
+                        <input type="text" id="msgSubject" class="form-input" required placeholder="Message subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="msgBody">Message</label>
+                        <textarea id="msgBody" class="form-input" rows="6" required placeholder="Type your message here..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="msgPriority"> Mark as priority
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="App.closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="App.sendMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Application JS -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
